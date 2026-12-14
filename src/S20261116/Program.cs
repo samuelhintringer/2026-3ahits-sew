@@ -1,12 +1,13 @@
+using System.Text;
+
 namespace S20261116;
 
-class Program
+public class Program
 {
     static void Main(string[] args)
     {
-        string lol = "Sike its the woong number";
-
-        //stringsOut(lol);
+        string lol = " l o l p l ";
+        Console.WriteLine(Palindrom(lol));
         Console.WriteLine(Rev(lol));
     }
 
@@ -34,11 +35,24 @@ class Program
 
     static public string Rev(string x)
     {
-        char[] temp = x.ToCharArray();
-        for (int i = 0; i < x.Length; i++)
+        var temp = new StringBuilder();
+
+        for (int i = x.Length - 1, j = 0; i >= 0; i--, j++)
         {
-            temp[i] = x[x.Length-i-1];
+            temp.Append(x[i]);
         }
         return temp.ToString();
     }
+
+    static public void RevOut(string x)
+    {
+        Console.WriteLine(Rev(x));
+    }
+
+    static public bool Palindrom(string x)
+    {
+        string temp = Rev(x);
+        return temp == x;
+    }
 }
+
